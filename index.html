@@ -2,19 +2,31 @@
 <html>
 <head>
   <title>Pay ₹50</title>
+
+  <script>
+    function openUPI() {
+      window.location.href = "upi://pay?pa=farsanathimannil1234@okhdfcbank&pn=Farsana&am=50&cu=INR&tn=Form Payment";
+    }
+
+    window.onload = function() {
+      // Try auto open after slight delay
+      setTimeout(openUPI, 500);
+    };
+  </script>
+
 </head>
 <body style="text-align:center;margin-top:60px;font-family:sans-serif;">
 
   <h2>Complete Payment</h2>
-  <p>Click below to pay ₹50</p>
+  <p>Attempting to open UPI app...</p>
 
-  <a href="upi://pay?pa=farsanathimannil1234@okhdfcbank&pn=Farsana&am=50&cu=INR&tn=Form Payment"
-     style="display:inline-block;padding:15px 25px;background:#2e7d32;color:white;
-     text-decoration:none;border-radius:8px;font-size:18px;">
-     Pay via UPI
-  </a>
+  <button onclick="openUPI()"
+    style="margin-top:20px;padding:15px 25px;background:#2e7d32;color:white;
+    border:none;border-radius:8px;font-size:18px;">
+    Tap here if not redirected
+  </button>
 
-  <p style="margin-top:20px;">If not working, pay manually:</p>
+  <p style="margin-top:20px;">Or pay manually:</p>
   <b>farsanathimannil1234@okhdfcbank</b>
 
 </body>
